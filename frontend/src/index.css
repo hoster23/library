@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  /* System Branding Overrides */
+  --color-primary: #ffffff;
+  --color-background: #090d16;
+  --color-card: #111827;
+}
+
+:root {
+  /* Premium Midnight Slate Canvas */
+  --background: #090d16;
+  --foreground: #f8fafc; /* Crisp silver white */
+  
+  /* Layered Card Elements */
+  --card: #111726;
+  --card-foreground: #f8fafc;
+  --popover: #111726;
+  --popover-foreground: #f8fafc;
+  
+  /* Primary Actions & Typography Headers */
+  --primary: #ffffff;
+  --primary-foreground: #090d16;
+  
+  /* Muted Components & Secondary Actions */
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8; /* Highly legible slate gray labels */
+  
+  /* Accents & Critical Operations */
+  --accent: #3b82f6; /* Subtle indigo accent highlight */
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444; /* Clean crimson coral alert state */
+  --destructive-foreground: #ffffff;
+  
+  /* Inputs & Separation Lines */
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #3b82f6;
+  
+  /* Structural Radius */
+  --radius: 0.75rem;
+}
+
+/* Base Form Overrides for Perfect Global Legibility */
+input, select, textarea {
+  background-color: #111726 !important;
+  border: 1px solid #1e293b !important;
+  color: #f8fafc !important;
+  border-radius: var(--radius) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus, select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Animations and Transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ambientPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Frosted Glass Effect with Subtle Border Glow */
+.glass-card {
+  background: rgba(17, 23, 38, 0.75) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Clean Hover Lift Elevation with Outer Ambient Glow */
+.hover-lift {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 
+              0 0 15px 1px rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Silver-to-White Soft Gradient for Elegant Headers */
+.bg-gradient-text {
+  background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Polished Table UI for Dark Mode Registers */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #0d1321 !important;
+  color: #94a3b8 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #1e293b !important;
+}
+
+td {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.5) !important;
+  color: #cbd5e1 !important;
+}
+
+tr:hover td {
+  background-color: rgba(30, 41, 59, 0.3) !important;
+}
